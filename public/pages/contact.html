@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — IRONFORGE FITNESS</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="page-loader" class="page-loader">
+    <div class="loader-brand">IRON<span>FORGE</span></div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  </div>
+
+  <div id="announcement-bar" class="announcement-bar" style="display:none;"></div>
+  <nav id="main-navbar" class="navbar"></nav>
+
+  <main class="page-transition">
+    <section class="section" style="padding-top:68px;">
+      <div class="container">
+        <div class="section-header center">
+          <span class="eyebrow"><i class="fa-solid fa-location-dot"></i> VISIT HEADQUARTERS</span>
+          <h1 class="section-title">GET IN <span class="accent">TOUCH</span></h1>
+          <p class="section-subtitle">Book a private club tour, corporate wellness package, or 1-on-1 coaching consultation.</p>
+        </div>
+
+        <div class="grid-2" style="align-items:start;">
+          <!-- Contact Form -->
+          <div class="glass-card">
+            <h2 style="font-family:var(--font-display);font-size:2rem;margin-bottom:18px;">SEND AN <span style="color:var(--accent-orange);">ENQUIRY</span></h2>
+            <form id="contact-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Full Name *</label>
+                  <input type="text" id="enq-name" class="form-control" placeholder="John Carter" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Email Address *</label>
+                  <input type="email" id="enq-email" class="form-control" placeholder="john@example.com" required />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Phone Number</label>
+                  <input type="tel" id="enq-phone" class="form-control" placeholder="+1 (415) 555-0148" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Subject *</label>
+                  <input type="text" id="enq-subject" class="form-control" placeholder="Membership / Club Tour / PT" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Message *</label>
+                <textarea id="enq-message" class="form-control" rows="5" placeholder="Tell us about your fitness goals or enquiry..." required></textarea>
+              </div>
+              <button type="submit" id="enq-submit-btn" class="btn btn-primary" style="width:100%;">
+                <i class="fa-solid fa-paper-plane"></i> Submit Enquiry
+              </button>
+            </form>
+          </div>
+
+          <!-- Location & Map Placeholder -->
+          <div style="display:flex;flex-direction:column;gap:24px;">
+            <div class="glass-card">
+              <h2 style="font-family:var(--font-display);font-size:2rem;margin-bottom:16px;">CLUB <span style="color:var(--accent-lime);">DETAILS</span></h2>
+              <div style="display:flex;flex-direction:column;gap:16px;color:var(--text-secondary);">
+                <div style="display:flex;gap:14px;align-items:flex-start;">
+                  <div class="icon-box" style="margin:0;width:44px;height:44px;flex-shrink:0;"><i class="fa-solid fa-location-dot"></i></div>
+                  <div>
+                    <strong style="color:var(--text-primary);display:block;">Gym Location</strong>
+                    <span id="contact-address">740 Obsidian Way, Soma Performance District, San Francisco, CA 94107</span>
+                  </div>
+                </div>
+                <div style="display:flex;gap:14px;align-items:flex-start;">
+                  <div class="icon-box" style="margin:0;width:44px;height:44px;flex-shrink:0;"><i class="fa-solid fa-phone"></i></div>
+                  <div>
+                    <strong style="color:var(--text-primary);display:block;">Concierge Phone</strong>
+                    <span id="contact-phone">+1 (415) 890-4420</span>
+                  </div>
+                </div>
+                <div style="display:flex;gap:14px;align-items:flex-start;">
+                  <div class="icon-box" style="margin:0;width:44px;height:44px;flex-shrink:0;"><i class="fa-solid fa-envelope"></i></div>
+                  <div>
+                    <strong style="color:var(--text-primary);display:block;">Official Email</strong>
+                    <span id="contact-email">concierge@ironforge.fit</span>
+                  </div>
+                </div>
+                <div style="display:flex;gap:14px;align-items:flex-start;">
+                  <div class="icon-box" style="margin:0;width:44px;height:44px;flex-shrink:0;"><i class="fa-solid fa-clock"></i></div>
+                  <div>
+                    <strong style="color:var(--text-primary);display:block;">Operating Hours</strong>
+                    <span id="contact-hours">24/7 Biometric Access (Staffed 5:00 AM - 10:00 PM Daily)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Google Maps Integration Placeholder -->
+            <div class="glass-card" style="padding:0;overflow:hidden;">
+              <div style="padding:18px 22px;border-bottom:1px solid var(--border-subtle);display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-weight:700;"><i class="fa-solid fa-map-location-dot" style="color:var(--accent-orange);margin-right:8px;"></i> Google Maps Integration</span>
+                <a id="gmaps-link" href="https://maps.google.com/?q=San+Francisco,CA" target="_blank" class="btn btn-outline btn-sm">Open Directions</a>
+              </div>
+              <div style="position:relative;height:260px;background:radial-gradient(circle at center, #1b1b24 0%, #0b0b0f 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;">
+                <div style="width:56px;height:56px;border-radius:50%;background:rgba(255,90,31,0.18);border:2px solid var(--accent-orange);display:grid;place-items:center;color:var(--accent-orange);font-size:1.5rem;margin-bottom:12px;box-shadow:0 0 28px var(--accent-orange-glow);">
+                  <i class="fa-solid fa-location-crosshairs"></i>
+                </div>
+                <strong style="font-size:1.05rem;">IRONFORGE FITNESS — Flagship Club</strong>
+                <span id="map-coords-label" style="color:var(--text-secondary);font-size:0.86rem;margin-top:4px;">37.7786&deg; N, 122.4058&deg; W &bull; Soma Performance District</span>
+                <button type="button" id="load-live-map-btn" class="btn btn-outline btn-sm" style="margin-top:14px;">
+                  <i class="fa-solid fa-map"></i> Load Interactive Google Map
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="main-footer" class="footer"></footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/effects.js"></script>
+  <script>
+    (async () => {
+      IronForgeEffects.initAll();
+      const { settings } = await IronForge.initPublicShell('contact');
+      const { api, toast } = IronForge;
+
+      if (settings.address) document.getElementById('contact-address').textContent = settings.address;
+      if (settings.contact_phone) document.getElementById('contact-phone').textContent = settings.contact_phone;
+      if (settings.contact_email) document.getElementById('contact-email').textContent = settings.contact_email;
+      if (settings.opening_hours) document.getElementById('contact-hours').textContent = settings.opening_hours;
+
+      const lat = settings.map_lat || '37.7786';
+      const lng = settings.map_lng || '-122.4058';
+      document.getElementById('map-coords-label').textContent = `${lat}, ${lng} • ${settings.address || 'San Francisco, CA'}`;
+      document.getElementById('gmaps-link').href = `https://maps.google.com/?q=${encodeURIComponent(settings.address || `${lat},${lng}`)}`;
+
+      document.getElementById('load-live-map-btn').onclick = function () {
+        const parent = this.parentElement;
+        parent.innerHTML = `<iframe title="IRONFORGE Location" width="100%" height="260" style="border:0;filter:invert(90%) hue-rotate(180deg) contrast(95%);" loading="lazy" src="https://maps.google.com/maps?q=${encodeURIComponent(lat + ',' + lng)}&z=15&output=embed"></iframe>`;
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('subject')) {
+        document.getElementById('enq-subject').value = params.get('subject');
+      }
+
+      document.getElementById('contact-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        const btn = document.getElementById('enq-submit-btn');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
+        try {
+          const res = await api('/api/public/enquiries', {
+            method: 'POST',
+            body: JSON.stringify({
+              full_name: document.getElementById('enq-name').value.trim(),
+              email: document.getElementById('enq-email').value.trim(),
+              phone: document.getElementById('enq-phone').value.trim(),
+              subject: document.getElementById('enq-subject').value.trim(),
+              message: document.getElementById('enq-message').value.trim()
+            })
+          });
+          toast(res.message, 'success');
+          e.target.reset();
+        } catch (err) {
+          toast(err.message, 'error');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Submit Enquiry';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

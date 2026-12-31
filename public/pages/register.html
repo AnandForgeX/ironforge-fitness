@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Join IRONFORGE — Member Registration</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="page-loader" class="page-loader">
+    <div class="loader-brand">IRON<span>FORGE</span></div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  </div>
+
+  <nav id="main-navbar" class="navbar"></nav>
+
+  <main class="auth-wrapper page-transition">
+    <div class="glass-card auth-card" style="max-width:620px;">
+      <div style="text-align:center;margin-bottom:24px;">
+        <span class="eyebrow"><i class="fa-solid fa-fire"></i> BECOME A MEMBER</span>
+        <h1 style="font-family:var(--font-display);font-size:2.6rem;">CREATE YOUR <span style="color:var(--accent-orange);">IRONFORGE</span> ACCOUNT</h1>
+        <p style="color:var(--text-secondary);font-size:0.9rem;">Register and optionally activate your membership with promo coupons.</p>
+      </div>
+
+      <form id="register-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Full Name *</label>
+            <input type="text" id="reg-name" class="form-control" placeholder="Jane Doe" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address *</label>
+            <input type="email" id="reg-email" class="form-control" placeholder="jane@example.com" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Phone Number</label>
+            <input type="tel" id="reg-phone" class="form-control" placeholder="+1 (415) 555-0199" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Gender</label>
+            <select id="reg-gender" class="form-select">
+              <option value="">Prefer not to say</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Non-Binary">Non-Binary</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Primary Fitness Goal</label>
+          <input type="text" id="reg-goal" class="form-control" placeholder="e.g. Build strength, Fat loss, Athletic conditioning" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Password *</label>
+            <input type="password" id="reg-password" class="form-control" placeholder="Min 8 chars, A-z, 0-9, !@#" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Confirm Password *</label>
+            <input type="password" id="reg-confirm" class="form-control" placeholder="Repeat password" required />
+          </div>
+        </div>
+        <div id="pwd-rules" style="font-size:0.8rem;color:var(--text-muted);margin:-6px 0 16px;">
+          Password requires 8+ characters, uppercase, lowercase, number &amp; special symbol.
+        </div>
+
+        <!-- Optional Membership Plan Selection -->
+        <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border-subtle);border-radius:14px;padding:18px;margin-bottom:20px;">
+          <h3 style="font-size:0.95rem;margin-bottom:12px;color:var(--accent-lime);">
+            <i class="fa-solid fa-crown"></i> Membership Plan (Optional — Instant Activation)
+          </h3>
+          <div class="form-group">
+            <label class="form-label">Select Plan</label>
+            <select id="reg-plan" class="form-select">
+              <option value="">Choose later from Member Dashboard</option>
+            </select>
+          </div>
+          <div id="reg-checkout-fields" style="display:none;">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Promo Coupon Code</label>
+                <div style="display:flex;gap:8px;">
+                  <input type="text" id="reg-coupon" class="form-control" placeholder="IRON20" style="text-transform:uppercase;font-family:var(--font-mono);" />
+                  <button type="button" id="reg-apply-coupon" class="btn btn-outline btn-sm">Apply</button>
+                </div>
+                <div id="reg-coupon-msg" style="font-size:0.8rem;margin-top:4px;"></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Payment Method</label>
+                <select id="reg-method" class="form-select">
+                  <option value="card">Credit / Debit Card</option>
+                  <option value="upi">UPI / Instant Wallet</option>
+                  <option value="bank_transfer">Bank Transfer</option>
+                </select>
+              </div>
+            </div>
+            <div id="reg-price-summary" style="display:flex;justify-content:space-between;padding-top:10px;border-top:1px solid var(--border-subtle);font-weight:700;">
+              <span>Total Payable Today</span>
+              <span id="reg-final-price" style="color:var(--accent-orange);">$0.00</span>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" id="reg-submit-btn" class="btn btn-primary" style="width:100%;">
+          <i class="fa-solid fa-user-plus"></i> Create Account
+        </button>
+      </form>
+
+      <p style="text-align:center;margin-top:20px;font-size:0.9rem;color:var(--text-secondary);">
+        Already a member? <a href="/login" style="color:var(--accent-orange);font-weight:700;text-decoration:none;">Sign In</a>
+      </p>
+    </div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script>
+    (async () => {
+      const { auth } = await IronForge.initPublicShell('register');
+      const { api, toast, formatCurrency, escapeHtml } = IronForge;
+
+      if (auth.authenticated && auth.user) {
+        window.location.href = auth.user.role === 'admin' ? '/admin' : '/member';
+        return;
+      }
+
+      let plans = [];
+      let validatedCoupon = '';
+
+      const planSelect = document.getElementById('reg-plan');
+      const checkoutFields = document.getElementById('reg-checkout-fields');
+      const priceEl = document.getElementById('reg-final-price');
+
+      function updateSummary(customFinal = null) {
+        const selected = plans.find(p => Number(p.id) === Number(planSelect.value));
+        if (!selected) {
+          checkoutFields.style.display = 'none';
+          return;
+        }
+        checkoutFields.style.display = 'block';
+        priceEl.textContent = formatCurrency(customFinal !== null ? customFinal : selected.monthly_price);
+      }
+
+      try {
+        const res = await api('/api/public/plans');
+        plans = res.plans || [];
+        plans.forEach(p => {
+          const opt = document.createElement('option');
+          opt.value = p.id;
+          opt.textContent = `${p.name} — ${formatCurrency(p.monthly_price)} / ${p.duration_label}`;
+          planSelect.appendChild(opt);
+        });
+
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('plan')) {
+          planSelect.value = params.get('plan');
+          updateSummary();
+        }
+        if (params.get('coupon')) {
+          document.getElementById('reg-coupon').value = params.get('coupon');
+          if (planSelect.value) {
+            setTimeout(() => document.getElementById('reg-apply-coupon').click(), 100);
+          }
+        }
+      } catch (err) {
+        toast(err.message, 'error');
+      }
+
+      planSelect.addEventListener('change', () => {
+        validatedCoupon = '';
+        document.getElementById('reg-coupon-msg').innerHTML = '';
+        updateSummary();
+      });
+
+      document.getElementById('reg-apply-coupon').onclick = async () => {
+        const code = document.getElementById('reg-coupon').value.trim().toUpperCase();
+        const msgEl = document.getElementById('reg-coupon-msg');
+        if (!planSelect.value || !code) return;
+        try {
+          const res = await api('/api/public/coupons/validate', {
+            method: 'POST',
+            body: JSON.stringify({ code, plan_id: Number(planSelect.value) })
+          });
+          validatedCoupon = res.code;
+          updateSummary(res.final_amount);
+          msgEl.innerHTML = `<span style="color:var(--accent-lime);">${escapeHtml(res.message)}</span>`;
+        } catch (err) {
+          validatedCoupon = '';
+          updateSummary();
+          msgEl.innerHTML = `<span style="color:#f87171;">${escapeHtml(err.message)}</span>`;
+        }
+      };
+
+      // Live password validation visual hint
+      const pwdInput = document.getElementById('reg-password');
+      const rulesEl = document.getElementById('pwd-rules');
+      pwdInput.addEventListener('input', () => {
+        const v = pwdInput.value;
+        const ok = v.length >= 8 && /[A-Z]/.test(v) && /[a-z]/.test(v) && /[0-9]/.test(v) && /[^A-Za-z0-9]/.test(v);
+        rulesEl.style.color = ok ? 'var(--accent-lime)' : 'var(--text-muted)';
+        rulesEl.textContent = ok
+          ? 'Strong password verified.'
+          : 'Password requires 8+ characters, uppercase, lowercase, number & special symbol.';
+      });
+
+      document.getElementById('register-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        const pwd = document.getElementById('reg-password').value;
+        const confirm = document.getElementById('reg-confirm').value;
+        if (pwd !== confirm) {
+          toast('Passwords do not match.', 'error');
+          return;
+        }
+
+        const btn = document.getElementById('reg-submit-btn');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Creating Account...';
+
+        try {
+          const res = await api('/api/auth/register', {
+            method: 'POST',
+            body: JSON.stringify({
+              full_name: document.getElementById('reg-name').value.trim(),
+              email: document.getElementById('reg-email').value.trim(),
+              phone: document.getElementById('reg-phone').value.trim(),
+              gender: document.getElementById('reg-gender').value,
+              fitness_goal: document.getElementById('reg-goal').value.trim(),
+              password: pwd,
+              plan_id: planSelect.value ? Number(planSelect.value) : null,
+              coupon_code: validatedCoupon || document.getElementById('reg-coupon').value.trim(),
+              payment_method: document.getElementById('reg-method').value
+            })
+          });
+          toast(res.message, 'success');
+          setTimeout(() => { window.location.href = '/member'; }, 500);
+        } catch (err) {
+          toast(err.message, 'error');
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fa-solid fa-user-plus"></i> Create Account';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

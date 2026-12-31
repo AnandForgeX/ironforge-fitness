@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trainers — IRONFORGE FITNESS</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="page-loader" class="page-loader">
+    <div class="loader-brand">IRON<span>FORGE</span></div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  </div>
+
+  <div id="announcement-bar" class="announcement-bar" style="display:none;"></div>
+  <nav id="main-navbar" class="navbar"></nav>
+
+  <main class="page-transition">
+    <section class="section" style="padding-top:68px;">
+      <div class="container">
+        <div class="section-header center">
+          <span class="eyebrow"><i class="fa-solid fa-medal"></i> WORLD-CLASS COACHING</span>
+          <h1 class="section-title">MEET OUR <span class="accent">TRAINERS</span></h1>
+          <p class="section-subtitle">CSCS-certified strength coaches, conditioning specialists, and physique architects ready to elevate your training.</p>
+        </div>
+
+        <div class="toolbar" style="justify-content:center;margin-bottom:36px;">
+          <input type="text" id="trainer-search" class="form-control" style="max-width:360px;" placeholder="Search by name or specialization..." />
+        </div>
+
+        <div id="trainers-grid" class="grid-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="main-footer" class="footer"></footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/effects.js"></script>
+  <script>
+    (async () => {
+      IronForgeEffects.initAll();
+      await IronForge.initPublicShell('trainers');
+      const { escapeHtml, api, toast } = IronForge;
+
+      let allTrainers = [];
+
+      function render(list) {
+        const grid = document.getElementById('trainers-grid');
+        if (!list.length) {
+          grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--text-secondary);">No trainers match your search.</p>';
+          return;
+        }
+        grid.innerHTML = list.map(t => `
+          <div class="glass-card trainer-card">
+            <div class="trainer-img-wrap">
+              <img src="${escapeHtml(t.photo_url || '/images/trainer-marcus.jpg')}" alt="${escapeHtml(t.full_name)}" />
+              <span class="trainer-exp-badge">${t.experience_years} YEARS EXP</span>
+            </div>
+            <div class="trainer-body">
+              <div class="trainer-spec">${escapeHtml(t.specialization)}</div>
+              <h2 class="trainer-name">${escapeHtml(t.full_name)}</h2>
+              <p class="trainer-bio">${escapeHtml(t.bio || '')}</p>
+              <div class="trainer-contact">
+                <span><i class="fa-solid fa-certificate"></i> ${escapeHtml(t.certifications || 'Certified Coach')}</span>
+                <span><i class="fa-solid fa-clock"></i> ${escapeHtml(t.availability || 'Mon - Sat')}</span>
+                <span><i class="fa-solid fa-phone"></i> ${escapeHtml(t.phone || 'On Request')}</span>
+                <span><i class="fa-solid fa-envelope"></i> ${escapeHtml(t.email)}</span>
+              </div>
+              <a href="/contact?subject=${encodeURIComponent('Coaching Enquiry: ' + t.full_name)}" class="btn btn-outline btn-sm" style="margin-top:16px;width:100%;">
+                <i class="fa-solid fa-calendar-check"></i> Book Intro Session
+              </a>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      try {
+        const res = await api('/api/public/trainers');
+        allTrainers = res.trainers || [];
+        render(allTrainers);
+      } catch (err) {
+        toast(err.message, 'error');
+      }
+
+      document.getElementById('trainer-search').addEventListener('input', e => {
+        const q = e.target.value.trim().toLowerCase();
+        render(allTrainers.filter(t =>
+          t.full_name.toLowerCase().includes(q) ||
+          t.specialization.toLowerCase().includes(q) ||
+          (t.certifications || '').toLowerCase().includes(q)
+        ));
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — IRONFORGE FITNESS</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="page-loader" class="page-loader">
+    <div class="loader-brand">IRON<span>FORGE</span></div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  </div>
+
+  <nav id="main-navbar" class="navbar"></nav>
+
+  <main class="auth-wrapper page-transition">
+    <div class="glass-card auth-card">
+      <div style="text-align:center;margin-bottom:26px;">
+        <span class="eyebrow"><i class="fa-solid fa-lock"></i> SECURE PORTAL</span>
+        <h1 style="font-family:var(--font-display);font-size:2.6rem;letter-spacing:0.04em;">SIGN IN TO <span style="color:var(--accent-orange);">IRONFORGE</span></h1>
+        <p style="color:var(--text-secondary);font-size:0.9rem;">Access your Member Portal or Admin Command Center.</p>
+      </div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" id="login-email" class="form-control" placeholder="you@ironforge.fit" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" style="display:flex;justify-content:space-between;">
+            <span>Password</span>
+            <a href="/forgot-password" style="color:var(--accent-orange);text-decoration:none;font-size:0.82rem;">Forgot password?</a>
+          </label>
+          <div style="position:relative;">
+            <input type="password" id="login-password" class="form-control" placeholder="Enter your password" required style="padding-right:44px;" />
+            <button type="button" id="toggle-pwd" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text-muted);cursor:pointer;">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+        </div>
+        <button type="submit" id="login-btn" class="btn btn-primary" style="width:100%;margin-top:8px;">
+          <i class="fa-solid fa-right-to-bracket"></i> Sign In
+        </button>
+      </form>
+
+      <!-- Quick Demo Credentials -->
+      <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--border-subtle);">
+        <div style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);text-align:center;margin-bottom:12px;">
+          Demo Accounts (1-Click Fill)
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <button type="button" id="demo-member-btn" class="btn btn-outline btn-sm">
+            <i class="fa-solid fa-user"></i> Member Demo
+          </button>
+          <button type="button" id="demo-admin-btn" class="btn btn-outline btn-sm" style="border-color:var(--border-orange);color:var(--accent-orange);">
+            <i class="fa-solid fa-shield-halved"></i> Admin Demo
+          </button>
+        </div>
+      </div>
+
+      <p style="text-align:center;margin-top:22px;font-size:0.9rem;color:var(--text-secondary);">
+        New to IRONFORGE? <a href="/register" style="color:var(--accent-lime);font-weight:700;text-decoration:none;">Create an Account</a>
+      </p>
+    </div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script>
+    (async () => {
+      const { auth } = await IronForge.initPublicShell('login');
+      const { api, toast } = IronForge;
+
+      if (auth.authenticated && auth.user) {
+        window.location.href = auth.user.role === 'admin' ? '/admin' : '/member';
+        return;
+      }
+
+      document.getElementById('toggle-pwd').onclick = () => {
+        const inp = document.getElementById('login-password');
+        const isPwd = inp.type === 'password';
+        inp.type = isPwd ? 'text' : 'password';
+      };
+
+      document.getElementById('demo-member-btn').onclick = () => {
+        document.getElementById('login-email').value = 'alex.mercer@ironforge.fit';
+        document.getElementById('login-password').value = 'Member@1234';
+        toast('Filled demo member credentials.', 'info');
+      };
+
+      document.getElementById('demo-admin-btn').onclick = () => {
+        document.getElementById('login-email').value = 'admin@ironforge.fit';
+        document.getElementById('login-password').value = 'Admin@1234';
+        toast('Filled demo admin credentials.', 'info');
+      };
+
+      document.getElementById('login-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        const btn = document.getElementById('login-btn');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Authenticating...';
+
+        try {
+          const res = await api('/api/auth/login', {
+            method: 'POST',
+            body: JSON.stringify({
+              email: document.getElementById('login-email').value.trim(),
+              password: document.getElementById('login-password').value
+            })
+          });
+          toast(res.message || 'Welcome back!', 'success');
+          const params = new URLSearchParams(window.location.search);
+          const redirect = params.get('redirect');
+          const target = res.user.role === 'admin'
+            ? '/admin'
+            : (redirect && redirect.startsWith('/') && !redirect.startsWith('/admin') ? redirect : '/member');
+          setTimeout(() => { window.location.href = target; }, 350);
+        } catch (err) {
+          toast(err.message, 'error');
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Sign In';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

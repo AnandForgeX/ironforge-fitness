@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "framework": null,
+  "installCommand": "npm install && npm --prefix client install",
+  "buildCommand": "npm run build",
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/api" }
+  ],
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "{public/**,database/**,src/**,client/dist/**}"
+    }
+  }
+}

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Membership Plans — IRONFORGE FITNESS</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="page-loader" class="page-loader">
+    <div class="loader-brand">IRON<span>FORGE</span></div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  </div>
+
+  <div id="announcement-bar" class="announcement-bar" style="display:none;"></div>
+  <nav id="main-navbar" class="navbar"></nav>
+
+  <main class="page-transition">
+    <section class="section" style="padding-top:68px;">
+      <div class="container">
+        <div class="section-header center">
+          <span class="eyebrow"><i class="fa-solid fa-crown"></i> ELITE PACKAGES</span>
+          <h1 class="section-title">MEMBERSHIP <span class="accent">PLANS</span></h1>
+          <p class="section-subtitle">Choose the performance tier built for your training ambitions. Apply valid coupon codes instantly at checkout.</p>
+        </div>
+
+        <div id="plans-grid" class="grid-3" style="margin-bottom:64px;"></div>
+
+        <!-- Active Coupons Strip -->
+        <div class="glass-card" style="margin-bottom:54px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px;">
+            <div>
+              <h2 style="font-family:var(--font-display);font-size:2rem;">AVAILABLE PROMO <span style="color:var(--accent-orange);">COUPONS</span></h2>
+              <p style="color:var(--text-secondary);font-size:0.9rem;">Click a code to copy and test it inside any plan's checkout modal.</p>
+            </div>
+          </div>
+          <div id="plans-coupons-grid" class="grid-3"></div>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="section-header center" style="margin-bottom:32px;">
+          <h2 class="section-title" style="font-size:2.4rem;">PLAN <span class="accent">COMPARISON</span></h2>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="plans-compare-table">
+            <thead>
+              <tr>
+                <th>Plan Tier</th>
+                <th>Monthly Price</th>
+                <th>Duration</th>
+                <th>Personal Training</th>
+                <th>Gym Access Details</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="main-footer" class="footer"></footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/effects.js"></script>
+  <script>
+    (async () => {
+      IronForgeEffects.initAll();
+      const { auth } = await IronForge.initPublicShell('plans');
+      const { escapeHtml, formatCurrency, formatDate, api, toast, openPlanCheckoutModal } = IronForge;
+
+      try {
+        const [plansRes, couponsRes] = await Promise.all([
+          api('/api/public/plans'),
+          api('/api/public/coupons')
+        ]);
+        const plans = plansRes.plans || [];
+        const coupons = couponsRes.coupons || [];
+
+        const grid = document.getElementById('plans-grid');
+        grid.innerHTML = plans.map(plan => `
+          <div class="glass-card plan-card ${plan.is_featured ? 'featured' : ''}">
+            ${plan.is_featured ? '<span class="plan-badge">MOST POPULAR</span>' : ''}
+            <div>
+              <h2 class="plan-name">${escapeHtml(plan.name)}</h2>
+              <p style="color:var(--text-secondary);font-size:0.9rem;">${escapeHtml(plan.tagline || '')}</p>
+              <div class="plan-price-row">
+                <span class="plan-price">${formatCurrency(plan.monthly_price)}</span>
+                <span class="plan-duration">/ ${escapeHtml(plan.duration_label)}</span>
+              </div>
+              <div class="plan-meta">
+                <div><span>Duration</span><span>${plan.duration_days} Days</span></div>
+                <div><span>Personal Training</span><span>${escapeHtml(plan.personal_training)}</span></div>
+                <div><span>Gym Access</span><span>${escapeHtml(plan.gym_access)}</span></div>
+              </div>
+              <ul class="plan-features">
+                ${(plan.facilities || []).map(f => `<li><i class="fa-solid fa-check"></i><span>${escapeHtml(f)}</span></li>`).join('')}
+              </ul>
+            </div>
+            <button class="btn ${plan.is_featured ? 'btn-primary' : 'btn-outline'} join-plan-btn" data-plan-id="${plan.id}" style="width:100%;">
+              <i class="fa-solid fa-bolt"></i> Join Now
+            </button>
+          </div>
+        `).join('');
+
+        const tbody = document.querySelector('#plans-compare-table tbody');
+        tbody.innerHTML = plans.map(plan => `
+          <tr>
+            <td><strong style="color:var(--text-primary);">${escapeHtml(plan.name)}</strong></td>
+            <td style="color:var(--accent-orange);font-weight:700;">${formatCurrency(plan.monthly_price)}</td>
+            <td>${escapeHtml(plan.duration_label)} (${plan.duration_days}d)</td>
+            <td>${escapeHtml(plan.personal_training)}</td>
+            <td>${escapeHtml(plan.gym_access)}</td>
+            <td><button class="btn btn-primary btn-sm join-plan-btn" data-plan-id="${plan.id}">Join Now</button></td>
+          </tr>
+        `).join('');
+
+        document.querySelectorAll('.join-plan-btn').forEach(btn => {
+          btn.onclick = () => {
+            const plan = plans.find(p => Number(p.id) === Number(btn.dataset.planId));
+            if (plan) openPlanCheckoutModal(plan, auth, () => { window.location.href = '/member'; });
+          };
+        });
+
+        const cGrid = document.getElementById('plans-coupons-grid');
+        cGrid.innerHTML = coupons.map(c => `
+          <div class="coupon-card" style="padding:18px;">
+            <div>
+              <strong style="color:var(--accent-lime);">${c.discount_type === 'percentage' ? Number(c.discount_value) + '% OFF' : formatCurrency(c.discount_value) + ' OFF'}</strong>
+              <p style="font-size:0.86rem;color:var(--text-secondary);margin-top:4px;">${escapeHtml(c.description || '')}</p>
+              <small style="color:var(--text-muted);">Min: ${formatCurrency(c.min_purchase_amount)} &bull; Exp: ${formatDate(c.expiry_date)}</small>
+            </div>
+            <button class="coupon-code-pill copy-coupon" data-code="${escapeHtml(c.code)}">
+              <span>${escapeHtml(c.code)}</span><i class="fa-regular fa-copy"></i>
+            </button>
+          </div>
+        `).join('');
+
+        cGrid.querySelectorAll('.copy-coupon').forEach(b => {
+          b.onclick = async () => {
+            try { await navigator.clipboard.writeText(b.dataset.code); } catch {}
+            toast(`Coupon ${b.dataset.code} copied to clipboard!`, 'success');
+          };
+        });
+      } catch (err) {
+        toast(err.message, 'error');
+      }
+    })();
+  </script>
+</body>
+</html>

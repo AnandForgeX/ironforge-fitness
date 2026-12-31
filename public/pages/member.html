@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Member Dashboard — IRONFORGE FITNESS</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="page-loader" class="page-loader">
+    <div class="loader-brand">IRON<span>FORGE</span></div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  </div>
+
+  <div class="dashboard-layout">
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <aside class="sidebar" id="member-sidebar">
+      <div class="sidebar-header">
+        <a href="/" class="brand-logo">
+          <span class="brand-mark"><i class="fa-solid fa-dumbbell"></i></span>
+          <span class="brand-text" style="font-size:1.45rem;">IRON<span>FORGE</span></span>
+        </a>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="sidebar-item active" data-tab="overview"><i class="fa-solid fa-gauge-high"></i> Overview</button>
+        <button class="sidebar-item" data-tab="renew"><i class="fa-solid fa-crown"></i> Membership &amp; Renew</button>
+        <button class="sidebar-item" data-tab="payments"><i class="fa-solid fa-receipt"></i> Payment History</button>
+        <button class="sidebar-item" data-tab="coupons"><i class="fa-solid fa-ticket"></i> Available Coupons</button>
+        <button class="sidebar-item" data-tab="schedule"><i class="fa-solid fa-calendar-week"></i> Workout Schedule</button>
+        <button class="sidebar-item" data-tab="trainer"><i class="fa-solid fa-user-ninja"></i> My Trainer</button>
+        <button class="sidebar-item" data-tab="profile"><i class="fa-solid fa-user-gear"></i> Profile &amp; Security</button>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="/" class="sidebar-item"><i class="fa-solid fa-globe"></i> Public Website</a>
+        <button class="sidebar-item" id="member-logout-btn" style="color:#f87171;"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+      </div>
+    </aside>
+
+    <div class="dashboard-main">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <button class="nav-toggle" id="sidebar-toggle" style="display:grid;"><i class="fa-solid fa-bars"></i></button>
+          <div>
+            <h1 id="topbar-title" style="font-family:var(--font-display);font-size:1.65rem;letter-spacing:0.04em;line-height:1;">MEMBER OVERVIEW</h1>
+            <small id="member-code-badge" style="color:var(--text-muted);font-family:var(--font-mono);"></small>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;">
+          <span id="member-name-label" style="font-weight:700;font-size:0.92rem;"></span>
+          <span id="member-status-pill" class="badge badge-active">ACTIVE</span>
+        </div>
+      </header>
+
+      <main class="dashboard-content page-transition" id="member-content"></main>
+    </div>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/member.js"></script>
+</body>
+</html>

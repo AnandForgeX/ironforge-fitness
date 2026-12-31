@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IRONFORGE FITNESS — Transform Your Body. Transform Your Life.</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="page-loader" class="page-loader">
+    <div class="loader-brand">IRON<span>FORGE</span></div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  </div>
+
+  <div id="announcement-bar" class="announcement-bar" style="display:none;"></div>
+  <nav id="main-navbar" class="navbar"></nav>
+
+  <main class="page-transition">
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-overlay"></div>
+      <canvas id="hero-particles" class="hero-particles"></canvas>
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <span class="eyebrow"><span class="pulse-dot"></span> SAN FRANCISCO'S PREMIER PERFORMANCE CLUB</span>
+            <h1 class="hero-title" id="hero-heading">
+              TRANSFORM YOUR BODY.<br />
+              <span class="highlight">TRANSFORM YOUR LIFE.</span>
+            </h1>
+            <p class="hero-desc" id="hero-subheading">
+              Train in a 28,000 sq. ft. black-steel performance sanctuary equipped with competition racks, recovery cryo-suites, and elite strength coaches.
+            </p>
+            <div class="hero-cta">
+              <a href="/register" class="btn btn-primary btn-lg"><i class="fa-solid fa-fire"></i> Join Now</a>
+              <a href="/plans" class="btn btn-outline btn-lg"><i class="fa-solid fa-layer-group"></i> Explore Membership</a>
+            </div>
+            <div class="hero-trust">
+              <div class="trust-item"><i class="fa-solid fa-clock"></i> 24/7 Biometric Access</div>
+              <div class="trust-item"><i class="fa-solid fa-medal"></i> Certified Strength Coaches</div>
+              <div class="trust-item"><i class="fa-solid fa-snowflake"></i> Sauna &amp; Cold Plunge Suite</div>
+            </div>
+          </div>
+
+          <!-- 3D Interactive Metallic Dumbbell Showcase (Clean, Uncluttered) -->
+          <div class="dumbbell-showcase">
+            <div class="dumbbell-glow"></div>
+            <div id="dumbbell-stage" class="dumbbell-stage"></div>
+            <div class="dumbbell-hint"><i class="fa-solid fa-cube" style="color:var(--accent-orange);margin-right:6px;"></i> Drag to Spin 3D Iron</div>
+
+            <div class="hero-mini-dock">
+              <div class="hud-tabs" id="hud-plan-tabs">
+                <button type="button" class="hud-tab" data-slug="basic-membership">Basic<br /><small>$49/mo</small></button>
+                <button type="button" class="hud-tab active" data-slug="premium-membership">Premium<br /><small>$89/mo</small></button>
+                <button type="button" class="hud-tab" data-slug="elite-membership">Elite<br /><small>$149/mo</small></button>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                <button type="button" id="hud-copy-promo" class="coupon-code-pill" style="padding:7px 12px;font-size:0.84rem;" title="Copy 20% OFF Code">
+                  <span>IRON20</span>
+                  <i class="fa-regular fa-copy"></i>
+                </button>
+                <button type="button" id="hud-join-btn" class="btn btn-primary btn-sm" style="flex:1;">
+                  <i class="fa-solid fa-bolt"></i> Join <span id="hud-plan-title">Premium</span> &bull; <span id="hud-plan-price">$89</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KINETIC MARQUEE TICKER -->
+    <div class="marquee-band">
+      <div class="marquee-track">
+        <span>24/7 BIOMETRIC ACCESS</span><span>&bull;</span>
+        <span>ELEIKO CALIBRATED IRON</span><span>&bull;</span>
+        <span>INFRARED SAUNA &amp; 39&deg;F COLD PLUNGE</span><span>&bull;</span>
+        <span>CSCS PERFORMANCE COACHES</span><span>&bull;</span>
+        <span>40-YARD CONDITIONING TURF</span><span>&bull;</span>
+        <span>24/7 BIOMETRIC ACCESS</span><span>&bull;</span>
+        <span>ELEIKO CALIBRATED IRON</span><span>&bull;</span>
+        <span>INFRARED SAUNA &amp; 39&deg;F COLD PLUNGE</span><span>&bull;</span>
+        <span>CSCS PERFORMANCE COACHES</span><span>&bull;</span>
+        <span>40-YARD CONDITIONING TURF</span><span>&bull;</span>
+      </div>
+    </div>
+
+    <!-- ANIMATED STATS BAND -->
+    <section class="stats-band">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-number counter" data-target="1850" data-suffix="+">0</div>
+            <div class="stat-label">Active Athletes</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number counter" data-target="28000" data-suffix="">0</div>
+            <div class="stat-label">Sq. Ft. Performance Floor</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number counter" data-target="14" data-suffix="+">0</div>
+            <div class="stat-label">Olympic Lifting Platforms</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number counter" data-target="97" data-suffix="%">0</div>
+            <div class="stat-label">Member Goal Retention</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section class="section" id="why-us">
+      <div class="container">
+        <div class="section-header center">
+          <span class="eyebrow"><i class="fa-solid fa-shield-halved"></i> THE IRONFORGE STANDARD</span>
+          <h2 class="section-title">WHY CHOOSE <span class="accent">IRONFORGE</span></h2>
+          <p class="section-subtitle">Built for serious progression — zero compromises on equipment, programming, coaching, or recovery.</p>
+        </div>
+        <div class="grid-3">
+          <div class="glass-card">
+            <div class="icon-box"><i class="fa-solid fa-dumbbell"></i></div>
+            <h3 style="margin-bottom:8px;">Competition-Grade Iron</h3>
+            <p style="color:var(--text-secondary);font-size:0.93rem;">Calibrated Eleiko &amp; Rogue bars, custom monolift racks, and dumbbells up to 160 lbs with zero wait times.</p>
+          </div>
+          <div class="glass-card">
+            <div class="icon-box"><i class="fa-solid fa-heart-pulse"></i></div>
+            <h3 style="margin-bottom:8px;">Biometric &amp; InBody Tracking</h3>
+            <p style="color:var(--text-secondary);font-size:0.93rem;">Track lean muscle gain, metabolic rate, and PR milestones directly inside your IRONFORGE member portal.</p>
+          </div>
+          <div class="glass-card">
+            <div class="icon-box"><i class="fa-solid fa-temperature-low"></i></div>
+            <h3 style="margin-bottom:8px;">Cryo &amp; Infrared Recovery</h3>
+            <p style="color:var(--text-secondary);font-size:0.93rem;">Full-spectrum infrared saunas, 39&deg;F cold plunge tubs, and Normatec compression boots to accelerate recovery.</p>
+          </div>
+          <div class="glass-card">
+            <div class="icon-box"><i class="fa-solid fa-user-ninja"></i></div>
+            <h3 style="margin-bottom:8px;">Elite Performance Coaches</h3>
+            <p style="color:var(--text-secondary);font-size:0.93rem;">CSCS and pro-level coaches assigned to guide your programming, biomechanics, and sustainable nutrition.</p>
+          </div>
+          <div class="glass-card">
+            <div class="icon-box"><i class="fa-solid fa-bolt"></i></div>
+            <h3 style="margin-bottom:8px;">40-Yard Conditioning Turf</h3>
+            <p style="color:var(--text-secondary);font-size:0.93rem;">Indoor sprint lanes, prowler sleds, Concept2 ergs, and battle-rope rigs engineered for peak VO2 max output.</p>
+          </div>
+          <div class="glass-card">
+            <div class="icon-box"><i class="fa-solid fa-key"></i></div>
+            <h3 style="margin-bottom:8px;">24/7 Smart Access</h3>
+            <p style="color:var(--text-secondary);font-size:0.93rem;">Seamless keyless entry on your schedule with hospital-grade air filtration and spotless locker suites.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED MEMBERSHIP PLANS -->
+    <section class="section" id="plans-section" style="background:var(--bg-charcoal);border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle);">
+      <div class="container">
+        <div class="section-header center">
+          <span class="eyebrow"><i class="fa-solid fa-crown"></i> TRANSPARENT PACKAGES</span>
+          <h2 class="section-title">MEMBERSHIP <span class="accent">PLANS</span></h2>
+          <p class="section-subtitle">Flexible monthly tiers with instant activation and promo coupon support. No hidden initiation fees.</p>
+        </div>
+        <div id="home-plans-grid" class="grid-3"></div>
+        <div style="text-align:center;margin-top:34px;">
+          <a href="/plans" class="btn btn-outline"><i class="fa-solid fa-arrow-right"></i> Compare All Plan Details</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- POPULAR WORKOUT PROGRAMS -->
+    <section class="section" id="programs-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow"><i class="fa-solid fa-fire-flame-curved"></i> COACH-LED BLOCKS</span>
+          <h2 class="section-title">POPULAR WORKOUT <span class="accent">PROGRAMS</span></h2>
+          <p class="section-subtitle">Structured weekly training tracks designed for strength, conditioning, hypertrophy, and mobility.</p>
+        </div>
+        <div id="home-programs-grid" class="grid-4"></div>
+      </div>
+    </section>
+
+    <!-- PROFESSIONAL TRAINERS -->
+    <section class="section" id="trainers-section" style="background:var(--bg-charcoal);border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle);">
+      <div class="container">
+        <div class="section-header" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;max-width:none;gap:20px;">
+          <div>
+            <span class="eyebrow"><i class="fa-solid fa-award"></i> COACHING ROSTER</span>
+            <h2 class="section-title">ELITE <span class="accent">TRAINERS</span></h2>
+            <p class="section-subtitle">Meet the specialists behind thousands of athlete transformations.</p>
+          </div>
+          <a href="/trainers" class="btn btn-outline">View All Coaches <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div id="home-trainers-grid" class="grid-4"></div>
+      </div>
+    </section>
+
+    <!-- LATEST OFFERS & COUPONS -->
+    <section class="section" id="offers-section">
+      <div class="container">
+        <div class="section-header center">
+          <span class="eyebrow"><i class="fa-solid fa-ticket"></i> ACTIVE PROMOTIONS</span>
+          <h2 class="section-title">LATEST OFFERS &amp; <span class="accent">COUPONS</span></h2>
+          <p class="section-subtitle">Click any promo code below to copy it and apply instant savings during membership checkout.</p>
+        </div>
+        <div id="home-coupons-grid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section" style="background:var(--bg-charcoal);border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle);">
+      <div class="container">
+        <div class="section-header center">
+          <span class="eyebrow"><i class="fa-solid fa-quote-left"></i> MEMBER RESULTS</span>
+          <h2 class="section-title">ATHLETE <span class="accent">TESTIMONIALS</span></h2>
+        </div>
+        <div class="grid-3">
+          <div class="glass-card">
+            <div style="color:var(--accent-orange);margin-bottom:12px;">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p style="color:var(--text-secondary);margin-bottom:18px;">"Dropped 18 lbs of fat and hit a 405 lb deadlift within 5 months. The calibrated racks and Coach Marcus's programming are unmatched in SF."</p>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="brand-mark" style="width:38px;height:38px;font-size:0.9rem;">AM</div>
+              <div>
+                <strong>Alex Mercer</strong>
+                <div style="font-size:0.8rem;color:var(--accent-lime);">Premium Member &bull; 1 Year</div>
+              </div>
+            </div>
+          </div>
+          <div class="glass-card">
+            <div style="color:var(--accent-orange);margin-bottom:12px;">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p style="color:var(--text-secondary);margin-bottom:18px;">"The cold plunge and infrared sauna alone make Elite worth every dollar. Plus being able to manage renewals and schedule in one clean dashboard is seamless."</p>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="brand-mark" style="width:38px;height:38px;font-size:0.9rem;">SL</div>
+              <div>
+                <strong>Sophia Lin</strong>
+                <div style="font-size:0.8rem;color:var(--accent-lime);">Elite Member &bull; 8 Months</div>
+              </div>
+            </div>
+          </div>
+          <div class="glass-card">
+            <div style="color:var(--accent-orange);margin-bottom:12px;">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p style="color:var(--text-secondary);margin-bottom:18px;">"24/7 biometric entry lets me train at 5:15 AM before hospital rounds. Never crowded, immaculate equipment, and zero pretentiousness."</p>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="brand-mark" style="width:38px;height:38px;font-size:0.9rem;">JH</div>
+              <div>
+                <strong>Dr. Jordan Hayes</strong>
+                <div style="font-size:0.8rem;color:var(--accent-lime);">Premium Member &bull; 6 Months</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="section" id="faq-section">
+      <div class="container">
+        <div class="section-header center">
+          <span class="eyebrow"><i class="fa-solid fa-circle-question"></i> GOT QUESTIONS?</span>
+          <h2 class="section-title">FREQUENTLY ASKED <span class="accent">QUESTIONS</span></h2>
+        </div>
+        <div class="faq-list" id="faq-list">
+          <div class="faq-item open">
+            <button class="faq-question">Can I apply a promo coupon when joining or renewing? <i class="fa-solid fa-plus"></i></button>
+            <div class="faq-answer">Yes! Enter any active promo code (like IRON20 or FORGE15) directly in the checkout modal or during registration. Discounts are validated live against minimum purchase and expiry rules.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">What are your gym access hours? <i class="fa-solid fa-plus"></i></button>
+            <div class="faq-answer">Premium and Elite members enjoy 24/7 biometric access 365 days a year. Basic members have full floor access during staffed hours from 5:00 AM to 10:00 PM daily.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">Can I switch or upgrade my membership tier later? <i class="fa-solid fa-plus"></i></button>
+            <div class="faq-answer">Absolutely. Inside your Member Dashboard, you can upgrade to Premium or Elite or renew your current cycle anytime with instant plan activation.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">Is personal training included in memberships? <i class="fa-solid fa-plus"></i></button>
+            <div class="faq-answer">Premium includes 2 guided coaching sessions per month, and Elite includes 4 dedicated 1-on-1 personal training sessions monthly. Basic members can book PT sessions a la carte.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="main-footer" class="footer"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/effects.js"></script>
+  <script src="/js/dumbbell3d.js"></script>
+  <script>
+    (async () => {
+      IronForgeEffects.initAll();
+      IronForgeDumbbell3D.init('dumbbell-stage');
+      const { auth } = await IronForge.initPublicShell('home');
+      const { escapeHtml, formatCurrency, formatDate, api, toast, openPlanCheckoutModal, animateCounter } = IronForge;
+
+      try {
+        const data = await api('/api/public/home-data');
+
+        // Wire Interactive Hero 3D HUD Card with Live Plans
+        let selectedHudPlan = data.plans.find(p => p.is_featured) || data.plans[0];
+        const hudTabs = document.getElementById('hud-plan-tabs');
+        if (hudTabs && data.plans.length) {
+          hudTabs.innerHTML = data.plans.slice(0, 3).map((p, idx) => `
+            <button type="button" class="hud-tab ${p.id === selectedHudPlan.id ? 'active' : ''}" data-plan-id="${p.id}">
+              ${escapeHtml(p.name.replace(' Membership', ''))}<br /><small>${formatCurrency(p.monthly_price)}/mo</small>
+            </button>
+          `).join('');
+
+          const updateHud = plan => {
+            selectedHudPlan = plan;
+            const titleEl = document.getElementById('hud-plan-title');
+            const priceEl = document.getElementById('hud-plan-price');
+            if (titleEl) titleEl.textContent = plan.name.replace(' Membership', '');
+            if (priceEl) priceEl.textContent = formatCurrency(plan.monthly_price);
+            hudTabs.querySelectorAll('.hud-tab').forEach(b => {
+              b.classList.toggle('active', Number(b.dataset.planId) === Number(plan.id));
+            });
+          };
+
+          updateHud(selectedHudPlan);
+          hudTabs.querySelectorAll('.hud-tab').forEach(btn => {
+            btn.onclick = () => {
+              const p = data.plans.find(x => Number(x.id) === Number(btn.dataset.planId));
+              if (p) updateHud(p);
+            };
+          });
+
+          document.getElementById('hud-join-btn').onclick = () => {
+            if (selectedHudPlan) {
+              openPlanCheckoutModal(selectedHudPlan, auth, () => { window.location.href = '/member'; });
+            }
+          };
+        }
+
+        const hudPromo = document.getElementById('hud-copy-promo');
+        if (hudPromo) {
+          hudPromo.onclick = async () => {
+            try { await navigator.clipboard.writeText('IRON20'); } catch {}
+            toast('Copied IRON20 (20% OFF)!', 'success');
+          };
+        }
+
+        // Apply dynamic hero settings if edited by admin
+        if (data.settings && data.settings.hero_heading) {
+          const parts = data.settings.hero_heading.split('.');
+          if (parts.length >= 2) {
+            document.getElementById('hero-heading').innerHTML =
+              `${escapeHtml(parts[0])}.<br /><span class="highlight">${escapeHtml(parts.slice(1).join('.').trim())}</span>`;
+          } else {
+            document.getElementById('hero-heading').textContent = data.settings.hero_heading;
+          }
+        }
+        if (data.settings && data.settings.hero_subheading) {
+          document.getElementById('hero-subheading').textContent = data.settings.hero_subheading;
+        }
+
+        // Update dynamic stat targets
+        const counters = document.querySelectorAll('.counter');
+        if (data.stats) {
+          if (counters[0]) counters[0].dataset.target = data.stats.activeMembers;
+          if (counters[1]) counters[1].dataset.target = data.stats.sqFtFacility;
+          if (counters[3]) counters[3].dataset.target = data.stats.transformationRate;
+        }
+
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting && !entry.target.dataset.counted) {
+              entry.target.dataset.counted = '1';
+              animateCounter(entry.target, entry.target.dataset.target);
+            }
+          });
+        }, { threshold: 0.3 });
+        counters.forEach(c => observer.observe(c));
+
+        // Render Plans
+        const plansGrid = document.getElementById('home-plans-grid');
+        plansGrid.innerHTML = data.plans.map(plan => `
+          <div class="glass-card plan-card ${plan.is_featured ? 'featured' : ''}">
+            ${plan.is_featured ? '<span class="plan-badge">MOST POPULAR</span>' : ''}
+            <div>
+              <h3 class="plan-name">${escapeHtml(plan.name)}</h3>
+              <p style="color:var(--text-secondary);font-size:0.9rem;">${escapeHtml(plan.tagline || '')}</p>
+              <div class="plan-price-row">
+                <span class="plan-price">${formatCurrency(plan.monthly_price)}</span>
+                <span class="plan-duration">/ ${escapeHtml(plan.duration_label)}</span>
+              </div>
+              <div class="plan-meta">
+                <div><span>Personal Training</span><span>${escapeHtml(plan.personal_training)}</span></div>
+                <div><span>Gym Access</span><span>${escapeHtml(plan.gym_access)}</span></div>
+              </div>
+              <ul class="plan-features">
+                ${(plan.facilities || []).map(f => `<li><i class="fa-solid fa-check"></i><span>${escapeHtml(f)}</span></li>`).join('')}
+              </ul>
+            </div>
+            <button class="btn ${plan.is_featured ? 'btn-primary' : 'btn-outline'} join-plan-btn" data-plan-id="${plan.id}" style="width:100%;">
+              <i class="fa-solid fa-bolt"></i> Join Now
+            </button>
+          </div>
+        `).join('');
+
+        plansGrid.querySelectorAll('.join-plan-btn').forEach(btn => {
+          btn.onclick = () => {
+            const plan = data.plans.find(p => Number(p.id) === Number(btn.dataset.planId));
+            if (plan) openPlanCheckoutModal(plan, auth, () => { window.location.href = '/member'; });
+          };
+        });
+
+        // Render Programs
+        const programsGrid = document.getElementById('home-programs-grid');
+        programsGrid.innerHTML = data.programs.map(prog => `
+          <div class="glass-card program-card">
+            <div class="program-thumb">
+              <img src="${escapeHtml(prog.image_url || '/images/facility-training.jpg')}" alt="${escapeHtml(prog.title)}" />
+              <span class="program-badge">${escapeHtml(prog.difficulty)}</span>
+            </div>
+            <div class="program-body">
+              <div style="font-size:0.78rem;color:var(--accent-orange);font-weight:700;text-transform:uppercase;margin-bottom:4px;">${escapeHtml(prog.category)}</div>
+              <h3 style="font-family:var(--font-display);font-size:1.5rem;margin-bottom:8px;">${escapeHtml(prog.title)}</h3>
+              <p style="color:var(--text-secondary);font-size:0.86rem;margin-bottom:14px;">${escapeHtml(prog.description || '')}</p>
+              <div style="font-size:0.82rem;color:var(--text-muted);display:flex;flex-direction:column;gap:4px;">
+                <span><i class="fa-solid fa-calendar" style="color:var(--accent-lime);width:16px;"></i> ${escapeHtml(prog.schedule_days)}</span>
+                <span><i class="fa-solid fa-clock" style="color:var(--accent-orange);width:16px;"></i> ${escapeHtml(prog.schedule_time)} (${prog.duration_minutes}m)</span>
+                <span><i class="fa-solid fa-user" style="color:var(--accent-orange);width:16px;"></i> Coach ${escapeHtml(prog.trainer_name || 'TBA')}</span>
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        // Render Trainers
+        const trainersGrid = document.getElementById('home-trainers-grid');
+        trainersGrid.innerHTML = data.trainers.slice(0, 4).map(t => `
+          <div class="glass-card trainer-card">
+            <div class="trainer-img-wrap">
+              <img src="${escapeHtml(t.photo_url || '/images/trainer-marcus.jpg')}" alt="${escapeHtml(t.full_name)}" />
+              <span class="trainer-exp-badge">${t.experience_years} YRS EXP</span>
+            </div>
+            <div class="trainer-body">
+              <div class="trainer-spec">${escapeHtml(t.specialization)}</div>
+              <h3 class="trainer-name">${escapeHtml(t.full_name)}</h3>
+              <p class="trainer-bio">${escapeHtml(t.bio || '')}</p>
+              <div class="trainer-contact">
+                <span><i class="fa-solid fa-certificate"></i> ${escapeHtml(t.certifications || 'Certified Coach')}</span>
+                <span><i class="fa-solid fa-envelope"></i> ${escapeHtml(t.email)}</span>
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        // Render Coupons
+        const couponsGrid = document.getElementById('home-coupons-grid');
+        if (!data.coupons.length) {
+          couponsGrid.innerHTML = '<p style="color:var(--text-secondary);grid-column:1/-1;text-align:center;">No public promos active right now. Check back soon!</p>';
+        } else {
+          couponsGrid.innerHTML = data.coupons.map(c => {
+            const valText = c.discount_type === 'percentage' ? `${Number(c.discount_value)}% OFF` : `${formatCurrency(c.discount_value)} OFF`;
+            return `
+              <div class="coupon-card">
+                <div>
+                  <span class="badge badge-success" style="margin-bottom:10px;">${valText}</span>
+                  <h3 style="font-size:1.1rem;margin-bottom:6px;">${escapeHtml(c.description || 'Limited Time Member Offer')}</h3>
+                  <p style="font-size:0.84rem;color:var(--text-secondary);">
+                    Min. spend: ${formatCurrency(c.min_purchase_amount)} &bull; Valid until ${formatDate(c.expiry_date)}
+                  </p>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+                  <button class="coupon-code-pill copy-coupon-btn" data-code="${escapeHtml(c.code)}">
+                    <span>${escapeHtml(c.code)}</span>
+                    <i class="fa-regular fa-copy"></i>
+                  </button>
+                  <a href="/plans" class="btn btn-primary btn-sm">Use Now</a>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          couponsGrid.querySelectorAll('.copy-coupon-btn').forEach(btn => {
+            btn.onclick = async () => {
+              try {
+                await navigator.clipboard.writeText(btn.dataset.code);
+              } catch { /* fallback */ }
+              toast(`Copied promo code ${btn.dataset.code}!`, 'success');
+            };
+          });
+        }
+        IronForgeEffects.initScrollReveal();
+      } catch (err) {
+        toast('Error loading gym data: ' + err.message, 'error');
+      }
+
+      // FAQ Accordion
+      document.querySelectorAll('.faq-question').forEach(btn => {
+        btn.onclick = () => {
+          btn.parentElement.classList.toggle('open');
+        };
+      });
+    })();
+  </script>
+</body>
+</html>
